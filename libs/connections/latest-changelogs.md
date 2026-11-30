@@ -1,5 +1,5 @@
-## [v0.2.7](https://pypi.org/project/amsdal-glue-connections/0.2.7/) - 2026-11-23
+## [v0.2.8](https://pypi.org/project/amsdal-glue-connections/0.2.8/) - 2026-11-30
 
 ### Fixed
 
-- On SQLite, a string stored in a `JSON`/`JSONB` column as a typed JSON value (`Value(x, output_type=JSONB)`) reads back as the same string. Before, a numeric-looking string such as `'123'` read back as the number `123`. Such a string, or one starting with `"`, is now stored as its JSON text (`'"123"'`), and filters compare it in that form. Rows saved earlier keep their stored number, and a filter by the string no longer matches them. Reading decodes that form in any column, so a text stored as exactly a quoted number, such as `"42"` with the quotes, now reads back as `42`. (ams-364)
+- `regex` / `iregex` lookups now work on SQLite. Every SQLite connection, sync and async, registers a `REGEXP` function on Python `re`, as Django does: a NULL pattern or value matches nothing, any other value is matched as text. Before, every such query failed with `no such function: REGEXP`. PostgreSQL is unchanged. The pattern reaches the database as written; `docs/regex-lookups.md` lists where PostgreSQL's engine differs from Python `re` and how to write a pattern that gives the same rows on both. (ams-381)
