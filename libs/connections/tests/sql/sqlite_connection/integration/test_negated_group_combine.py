@@ -1,0 +1,26 @@
+"""A negated `Conditions` group combined with `&` / `|` on SQLite: the shared cases in
+``tests.sql.negated_group_combine_cases``."""
+
+import pytest
+from amsdal_glue_core.common.data_models.query import QueryStatement
+
+from amsdal_glue_connections.sql.connections.sqlite_connection import SqliteConnection
+from tests.sql.negated_group_combine_cases import CASES
+from tests.sql.negated_group_combine_cases import INSERT_ROWS
+from tests.sql.negated_group_combine_cases import SCHEMA_COMMAND
+
+
+@pytest.mark.parametrize(
+    ('statement', 'expected'),
+    [(statement, expected) for _, statement, expected in CASES],
+    ids=[case_id for case_id, *_ in CASES],
+)
+def test_a_negated_group_keeps_its_negation_when_combined(
+    database_connection: SqliteConnection, statement: QueryStatement, expected: list[tuple[str, int]]
+) -> None:
+    database_connection.run_schema_command(SCHEMA_COMMAND)
+    database_connection.run_mutations(INSERT_ROWS)
+
+    result = database_connection.query(statement)
+
+    assert sorted((row.data['code'], row.data['size']) for row in result) == expected

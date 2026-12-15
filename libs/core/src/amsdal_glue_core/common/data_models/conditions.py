@@ -217,16 +217,16 @@ class Conditions:
         if len(other.children) == 0:
             return self
 
-        # If the current Conditions object has only one child, use the child directly.
-        # Otherwise, use the current Conditions object.
-        left = self.children[0] if len(self.children) == 1 else self
+        # Each operand keeps its own negation: a negated group is never unwrapped, and the
+        # result itself is not negated. `NOT c` combined with `n` is `NOT c AND n`.
+        return self.__class__(self._as_operand(), other._as_operand(), connector=connector)  # noqa: SLF001
 
-        # If the other Conditions object has only one child, use the child directly.
-        # Otherwise, use the other Conditions object.
-        right = (other.children[0] if len(other.children) == 1 else other) if self.negated == other.negated else other
+    def _as_operand(self) -> 'Conditions | Condition | Expression':
+        """This group as an operand of `&` / `|`: its only child when that does not change the meaning."""
+        if len(self.children) == 1 and not self.negated:
+            return self.children[0]
 
-        # Combine the left and right Conditions objects with the specified connector.
-        return self.__class__(left, right, connector=connector, negated=self.negated)
+        return self
 
     def _negate(self) -> None:
         # Local import to avoid circular dependency with QueryStatement → Conditions.
