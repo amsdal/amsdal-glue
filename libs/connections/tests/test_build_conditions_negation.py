@@ -93,3 +93,25 @@ def test_build_conditions_empty_not_negated_returns_empty() -> None:
 
     assert sql == 'SELECT * FROM "t"'
     assert params == []
+
+
+def test_build_negated_group_anded_with_a_condition_negates_only_the_group() -> None:
+    """A negated one-condition group ANDed with a condition renders `NOT` around that group only, not
+    around the whole AND, with params in operand order."""
+    combined = Conditions(_leaf('a', 1), negated=True) & Conditions(_leaf('b', 2))
+
+    sql, values = _build_conditions(combined)
+
+    assert sql == '(NOT ("a" = ?)) AND "b" = ?'
+    assert values == [1, 2]
+
+
+def test_build_negated_group_ored_with_a_condition_negates_only_the_group() -> None:
+    """A negated one-condition group ORed with a condition renders `NOT` around that group only, not
+    around the whole OR, with params in operand order."""
+    combined = Conditions(_leaf('a', 1), negated=True) | Conditions(_leaf('b', 2))
+
+    sql, values = _build_conditions(combined)
+
+    assert sql == '(NOT ("a" = ?)) OR "b" = ?'
+    assert values == [1, 2]
