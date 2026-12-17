@@ -18,6 +18,8 @@ from tests.sql.negated_group_combine_cases import SCHEMA_COMMAND
 def test_a_negated_group_keeps_its_negation_when_combined(
     database_connection: PostgresConnection, statement: QueryStatement, expected: list[tuple[str, int]]
 ) -> None:
+    """On PostgreSQL, a query whose WHERE combines a negated group with `&` / `|` returns exactly the case's
+    expected rows: only that group is negated, not the whole combination (the case id names the expression)."""
     database_connection.run_schema_command(SCHEMA_COMMAND)
     database_connection.run_mutations(INSERT_ROWS)
 

@@ -130,6 +130,8 @@ def test_combining_keeps_the_meaning_of_both_operands(
     build: Callable[[], Conditions],
     expected: Callable[[Truth], bool],
 ) -> None:
+    """Combining a plain or negated group with `&` / `|` evaluates like the case-id expression for every
+    truth assignment of the leaves: each operand keeps its own negation."""
     combined = build()
 
     wrong = [truth for truth in _assignments() if _evaluate(combined, truth) != expected(truth)]
@@ -137,8 +139,9 @@ def test_combining_keeps_the_meaning_of_both_operands(
     assert not wrong, f'{combined!r} differs from the expected condition for {wrong}'
 
 
-@pytest.mark.parametrize('empty_on_the_left', [True, False])
+@pytest.mark.parametrize('empty_on_the_left', [True, False], ids=['empty_left', 'empty_right'])
 def test_combining_with_an_empty_group_keeps_a_negated_group_as_it_is(*, empty_on_the_left: bool) -> None:
+    """A negated group combined with an empty `Conditions()` on either side still evaluates as `NOT c`."""
     negated = _group('c', negated=True)
     combined = Conditions() & negated if empty_on_the_left else negated & Conditions()
 
