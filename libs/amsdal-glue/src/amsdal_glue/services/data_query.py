@@ -75,7 +75,8 @@ class DefaultDataQueryService(DataQueryService):
         return DataResult(success=True, data=_data)
 
 
-class PipelineDataQueryService(PipelineServiceMixin, DefaultDataQueryService): ...
+class PipelineDataQueryService(PipelineServiceMixin, DefaultDataQueryService):
+    service_type = DataQueryService
 
 
 class DefaultAsyncDataQueryService(AsyncDataQueryService):
@@ -141,4 +142,5 @@ class DefaultAsyncDataQueryService(AsyncDataQueryService):
         return DataResult(success=True, data=_data)
 
 
-class PipelineAsyncDataQueryService(AsyncPipelineServiceMixin, DefaultAsyncDataQueryService): ...
+class PipelineAsyncDataQueryService(AsyncPipelineServiceMixin, DefaultAsyncDataQueryService):
+    service_type = AsyncDataQueryService

@@ -72,7 +72,8 @@ class DefaultLockCommandService(LockCommandService):
         return LockResult(success=True, result=plan.result)
 
 
-class PipelineLockCommandService(PipelineServiceMixin, DefaultLockCommandService): ...
+class PipelineLockCommandService(PipelineServiceMixin, DefaultLockCommandService):
+    service_type = LockCommandService
 
 
 class DefaultAsyncLockCommandService(AsyncLockCommandService):
@@ -135,4 +136,5 @@ class DefaultAsyncLockCommandService(AsyncLockCommandService):
         return LockResult(success=True, result=plan.result)
 
 
-class PipelineAsyncLockCommandService(AsyncPipelineServiceMixin, DefaultAsyncLockCommandService): ...
+class PipelineAsyncLockCommandService(AsyncPipelineServiceMixin, DefaultAsyncLockCommandService):
+    service_type = AsyncLockCommandService

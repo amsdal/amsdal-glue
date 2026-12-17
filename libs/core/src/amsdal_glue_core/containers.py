@@ -1,6 +1,7 @@
 # mypy: disable-error-code="type-abstract"
 import logging
 import pickle
+import warnings
 from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -34,6 +35,11 @@ class Singleton:
         self._cls = cls
         self._instance = None
 
+    @property
+    def cls(self) -> type[Any]:
+        """The wrapped class."""
+        return self._cls
+
     def __call__(self) -> type[Any]:
         if self._instance is None:
             _instance = self._cls()
@@ -66,6 +72,8 @@ class DependencyContainer:
         Initializes a new instance of the `DependencyContainer` class.
         """
         self._providers: dict[type[Any], type[Any]] = {}  # type: ignore[valid-type]
+        # Deprecated, removed in amsdal-glue-core 0.3.0: `get()` no longer fills it. It stays an empty dict because
+        # the test helpers of `amsdal` call `_resolved.clear()`.
         self._resolved: dict[type[Any], type[Any]] = {}  # type: ignore[valid-type]
 
     def register(self, dependency: type[T], provider: T | Singleton) -> None:
@@ -92,10 +100,7 @@ class DependencyContainer:
             ValueError: If no provider is registered for the given dependency type.
         """
         if dependency in self._providers:
-            cls = self._providers[dependency]
-            instance = cls()
-            self._resolved[instance] = dependency
-            return instance  # type: ignore[misc]
+            return self._providers[dependency]()  # type: ignore[misc]
 
         msg = f'No provider for {dependency}'
         raise ValueError(msg)
@@ -103,6 +108,9 @@ class DependencyContainer:
     def get_dependency_type(self, instance: Any) -> type[Any]:
         """
         Retrieves the type of the dependency for the given instance.
+
+        Deprecated, will be removed in amsdal-glue-core 0.3.0: a class that needs to know its interface declares it
+        (see `service_type` of the pipeline services of amsdal-glue).
 
         Args:
             instance (Any): An instance of the provider.
@@ -113,8 +121,18 @@ class DependencyContainer:
         Raises:
             ValueError: If no dependency type is registered for the given instance.
         """
-        if instance in self._resolved:
-            return self._resolved[instance]
+        warnings.warn(
+            'DependencyContainer.get_dependency_type() is deprecated and will be removed in amsdal-glue-core 0.3.0: '
+            'a class that needs its interface declares it.',
+            DeprecationWarning,
+            stacklevel=2,
+        )
+
+        for dependency, provider in self._providers.items():
+            provider_class = provider.cls if isinstance(provider, Singleton) else provider
+
+            if provider_class is type(instance):
+                return dependency
 
         msg = f'No dependency type for {instance}'
         raise ValueError(msg)

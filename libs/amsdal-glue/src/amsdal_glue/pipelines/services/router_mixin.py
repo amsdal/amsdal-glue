@@ -1,13 +1,17 @@
 from typing import Any
+from typing import ClassVar
 
 from amsdal_glue.pipelines.manager import PipelineManager
 
 
 class PipelineServiceMixin:
+    # The interface the class is registered under: the pipeline is resolved for this type.
+    service_type: ClassVar[type[Any]]
+
     def execute(self, *args: Any, **kwargs: Any) -> Any:
         from amsdal_glue_core.containers import Container
 
-        service_type = Container.services.get_dependency_type(self)
+        service_type = self.service_type
         pipeline = Container.managers.get(PipelineManager)
         workflow = pipeline.iter_container(service_type)
         first_container = next(workflow)
@@ -28,10 +32,13 @@ class PipelineServiceMixin:
 
 
 class AsyncPipelineServiceMixin:
+    # The interface the class is registered under: the pipeline is resolved for this type.
+    service_type: ClassVar[type[Any]]
+
     async def execute(self, *args: Any, **kwargs: Any) -> Any:
         from amsdal_glue_core.containers import Container
 
-        service_type = Container.services.get_dependency_type(self)
+        service_type = self.service_type
         pipeline = Container.managers.get(PipelineManager)
         workflow = pipeline.iter_container(service_type)
         first_container = next(workflow)

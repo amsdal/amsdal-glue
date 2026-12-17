@@ -93,7 +93,8 @@ class DefaultDataCommandService(DataCommandService):
         return DataResult(success=True, data=_data)
 
 
-class PipelineDataCommandService(PipelineServiceMixin, DefaultDataCommandService): ...
+class PipelineDataCommandService(PipelineServiceMixin, DefaultDataCommandService):
+    service_type = DataCommandService
 
 
 class DefaultAsyncDataCommandService(AsyncDataCommandService):
@@ -177,4 +178,5 @@ class DefaultAsyncDataCommandService(AsyncDataCommandService):
         return DataResult(success=True, data=_data)
 
 
-class PipelineAsyncDataCommandService(AsyncPipelineServiceMixin, DefaultAsyncDataCommandService): ...
+class PipelineAsyncDataCommandService(AsyncPipelineServiceMixin, DefaultAsyncDataCommandService):
+    service_type = AsyncDataCommandService

@@ -27,6 +27,7 @@ classifiers = [
     "Programming Language :: Python :: Implementation :: PyPy",
 ]
 dependencies = [
+    "amsdal-glue-core>=0.2.6",
     "amsdal-glue-connections>=0.2.0",
     "polars>=1.20"
 ]
