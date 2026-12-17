@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796054176871,
+  "lastUpdate": 1797513111190,
   "repoUrl": "https://github.com/amsdal/amsdal-glue",
   "entries": {
     "SQL Parser Benchmark": [
@@ -35372,6 +35372,485 @@ window.BENCHMARK_DATA = {
             "unit": "iter/sec",
             "range": "stddev: 6.997751162328318e-7",
             "extra": "mean: 2.7481518073813795 usec\nrounds: 56159"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "emil.temirov@litslink.com",
+            "name": "Emil Temirov",
+            "username": "emilt27"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "68b054704adc539f7f6be3f60227dd4246eae5c9",
+          "message": "Merge pull request #143 from amsdal/feature/ams-385-negated-conditions-combine\n\nAMS-385: A negated Conditions group keeps its negation when combined with & or |",
+          "timestamp": "2026-12-17T15:09:38+02:00",
+          "tree_id": "8e6ec94f5c8cc09bd9e861717b10421ae1cf24eb",
+          "url": "https://github.com/amsdal/amsdal-glue/commit/68b054704adc539f7f6be3f60227dd4246eae5c9"
+        },
+        "date": 1797513109903,
+        "tool": "pytest",
+        "benches": [
+          {
+            "name": "tests/test_data_mutations.py::test_simple_insert_command",
+            "value": 43827.62800417973,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000013568156117494942",
+            "extra": "mean: 22.81665802001953 usec\nrounds: 30"
+          },
+          {
+            "name": "tests/test_data_mutations.py::test_multiple_inserts",
+            "value": 39772.44437659218,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000029179312267140484",
+            "extra": "mean: 25.143035980673687 usec\nrounds: 15528"
+          },
+          {
+            "name": "tests/test_data_mutations.py::test_simple_update_command",
+            "value": 60978.29584590632,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000002475808113376097",
+            "extra": "mean: 16.39927758110894 usec\nrounds: 1125"
+          },
+          {
+            "name": "tests/test_data_mutations.py::test_simple_update_command_condition",
+            "value": 41018.80004270221,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000004400006603679454",
+            "extra": "mean: 24.37906518374404 usec\nrounds: 876"
+          },
+          {
+            "name": "tests/test_data_mutations.py::test_simple_delete_command",
+            "value": 136166.05664058606,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000012180018404008424",
+            "extra": "mean: 7.343974149442594 usec\nrounds: 22796"
+          },
+          {
+            "name": "tests/test_data_mutations.py::test_simple_delete_command_condition",
+            "value": 64621.70003398148,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000022552632254688494",
+            "extra": "mean: 15.474678002499898 usec\nrounds: 9884"
+          },
+          {
+            "name": "tests/test_query_command.py::test_simple_query_command",
+            "value": 82341.06461332603,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000017062845186056138",
+            "extra": "mean: 12.14460858255846 usec\nrounds: 8084"
+          },
+          {
+            "name": "tests/test_query_command.py::test_only_select_query_command",
+            "value": 54709.68724878067,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000023517055125400538",
+            "extra": "mean: 18.278298602818047 usec\nrounds: 11262"
+          },
+          {
+            "name": "tests/test_query_command.py::test_simple_identifier_with_alias",
+            "value": 65939.68364017735,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000002025551393947939",
+            "extra": "mean: 15.165374548304559 usec\nrounds: 13449"
+          },
+          {
+            "name": "tests/test_query_command.py::test_conditions",
+            "value": 18383.12493922317,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000055884393928670715",
+            "extra": "mean: 54.39771547580299 usec\nrounds: 5008"
+          },
+          {
+            "name": "tests/test_query_command.py::test_simple_alias",
+            "value": 32537.644971472935,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000036784595276228486",
+            "extra": "mean: 30.73363179408775 usec\nrounds: 8487"
+          },
+          {
+            "name": "tests/test_query_command.py::test_simple_join",
+            "value": 18902.81462187534,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000005441208326588564",
+            "extra": "mean: 52.902174623388994 usec\nrounds: 4750"
+          },
+          {
+            "name": "tests/test_query_command.py::test_multiple_joins",
+            "value": 13065.59460570091,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000006973168823255602",
+            "extra": "mean: 76.53689175107806 usec\nrounds: 4897"
+          },
+          {
+            "name": "tests/test_query_command.py::test_query_ordering",
+            "value": 10008.891044538595,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000008418266364224525",
+            "extra": "mean: 99.91116853506516 usec\nrounds: 3521"
+          },
+          {
+            "name": "tests/test_query_command.py::test_simple_query_limit",
+            "value": 67056.07506363485,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000020151652824357636",
+            "extra": "mean: 14.91289191994939 usec\nrounds: 12817"
+          },
+          {
+            "name": "tests/test_query_command.py::test_simple_query_limit_offset",
+            "value": 60409.991102790664,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000021788810598904387",
+            "extra": "mean: 16.553553174647043 usec\nrounds: 12171"
+          },
+          {
+            "name": "tests/test_query_command.py::test_simple_group_by",
+            "value": 29967.199160445383,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000004076249673499885",
+            "extra": "mean: 33.36981860219792 usec\nrounds: 7440"
+          },
+          {
+            "name": "tests/test_query_command.py::test_simple_aggregate",
+            "value": 14298.28032216643,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000009007404061311635",
+            "extra": "mean: 69.938480535293 usec\nrounds: 374"
+          },
+          {
+            "name": "tests/test_query_command.py::test_aggregation_with_joins",
+            "value": 13625.415099900858,
+            "unit": "iter/sec",
+            "range": "stddev: 0.00001993352504355528",
+            "extra": "mean: 73.392259440762 usec\nrounds: 5849"
+          },
+          {
+            "name": "tests/test_query_command.py::test_simple_annotation",
+            "value": 20580.615644087033,
+            "unit": "iter/sec",
+            "range": "stddev: 0.00000507542758965325",
+            "extra": "mean: 48.5894113807673 usec\nrounds: 7293"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_distinct_single_field",
+            "value": 67947.95540275174,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000002064259530590596",
+            "extra": "mean: 14.717146293404175 usec\nrounds: 12125"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_distinct_on",
+            "value": 49130.36934584882,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000002469941177355848",
+            "extra": "mean: 20.354009410362657 usec\nrounds: 9916"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_distinct_multiple_fields",
+            "value": 57979.013903385116,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000021247775435468863",
+            "extra": "mean: 17.247620003789248 usec\nrounds: 13610"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_distinct_on_multiple_fields",
+            "value": 44865.6403925925,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000026355678808800064",
+            "extra": "mean: 22.288771345947488 usec\nrounds: 14114"
+          },
+          {
+            "name": "tests/test_query_command.py::test_join_subquery_simple",
+            "value": 20355.667741457597,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000005281574887378878",
+            "extra": "mean: 49.126366803646484 usec\nrounds: 6081"
+          },
+          {
+            "name": "tests/test_query_command.py::test_from_subquery",
+            "value": 20247.04153446499,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000005438003164946069",
+            "extra": "mean: 49.38993177337917 usec\nrounds: 5645"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_aliased_query",
+            "value": 53286.141402677385,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000022575924364073257",
+            "extra": "mean: 18.766605606570614 usec\nrounds: 13970"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_aggregation_aliased_query",
+            "value": 41447.735762063145,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000030591680987954935",
+            "extra": "mean: 24.12677029550294 usec\nrounds: 9555"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_math_expression[---]",
+            "value": 38819.025107057576,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000003084905400312147",
+            "extra": "mean: 25.76056449748896 usec\nrounds: 9534"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_math_expression[+-+]",
+            "value": 38909.00275684679,
+            "unit": "iter/sec",
+            "range": "stddev: 0.00000312792329304014",
+            "extra": "mean: 25.70099280748157 usec\nrounds: 11555"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_math_expression[/-/]",
+            "value": 39252.14209403788,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000028778243042727004",
+            "extra": "mean: 25.47631661997608 usec\nrounds: 11033"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_math_expression[*-*]",
+            "value": 38529.281101052344,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000036002095035103243",
+            "extra": "mean: 25.954286491285902 usec\nrounds: 12064"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_math_expression[%-%]",
+            "value": 39171.2478168097,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000030575360253037334",
+            "extra": "mean: 25.5289288887771 usec\nrounds: 11908"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_math_expression[^-^]",
+            "value": 39441.831417520516,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000028767019025946297",
+            "extra": "mean: 25.353792257115842 usec\nrounds: 11605"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_math_expression[&-&]",
+            "value": 39073.16162853015,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000003183991258532738",
+            "extra": "mean: 25.59301470167767 usec\nrounds: 11933"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_math_expression[|-|]",
+            "value": 39016.2994889215,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000030325106996197174",
+            "extra": "mean: 25.63031382009833 usec\nrounds: 12568"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_math_expression_mixed",
+            "value": 40053.43022252675,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000003242516318716047",
+            "extra": "mean: 24.966650657490565 usec\nrounds: 10282"
+          },
+          {
+            "name": "tests/test_query_command.py::test_complex_math_mixed",
+            "value": 26964.82885340526,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000042947255213748674",
+            "extra": "mean: 37.0853457085345 usec\nrounds: 8623"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_pow_expression",
+            "value": 34242.20903681596,
+            "unit": "iter/sec",
+            "range": "stddev: 0.00002485021283332868",
+            "extra": "mean: 29.203723361563412 usec\nrounds: 9603"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_power_mixed",
+            "value": 36618.91286803653,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000035227220551951088",
+            "extra": "mean: 27.30829294697243 usec\nrounds: 10057"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_value_expression[10-10]",
+            "value": 57189.48693843271,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000002233037187819591",
+            "extra": "mean: 17.485731268695396 usec\nrounds: 14436"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_value_expression[20.5-20.5]",
+            "value": 53107.41679758504,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000026769902288440625",
+            "extra": "mean: 18.82976164725589 usec\nrounds: 14064"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_value_expression['Hello'-Hello]",
+            "value": 56585.935007493164,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000024301774583583074",
+            "extra": "mean: 17.67223604006153 usec\nrounds: 14209"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_value_expression[TRUE-True]",
+            "value": 55429.079091607906,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000032791056194335164",
+            "extra": "mean: 18.04107187758424 usec\nrounds: 14439"
+          },
+          {
+            "name": "tests/test_query_command.py::test_select_nested_value_expression",
+            "value": 49185.37844223033,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000002709809818803669",
+            "extra": "mean: 20.331245416247622 usec\nrounds: 12943"
+          },
+          {
+            "name": "tests/test_schema_operations.py::test_simple_create_table_command",
+            "value": 37431.52636318428,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000044239116107280745",
+            "extra": "mean: 26.715448103755353 usec\nrounds: 332"
+          },
+          {
+            "name": "tests/test_schema_operations.py::test_simple_create_table_primary_key",
+            "value": 42631.80594042488,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000027413440844876823",
+            "extra": "mean: 23.456665227774625 usec\nrounds: 12447"
+          },
+          {
+            "name": "tests/test_schema_operations.py::test_simple_create_table_explicit_constraints",
+            "value": 21791.83256822312,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000006512316286116982",
+            "extra": "mean: 45.88875198399796 usec\nrounds: 5367"
+          },
+          {
+            "name": "tests/test_schema_operations.py::test_simple_create_table_explicit_named_constraints",
+            "value": 19766.968490012456,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000005256597122749664",
+            "extra": "mean: 50.58944675837695 usec\nrounds: 6615"
+          },
+          {
+            "name": "tests/test_schema_operations.py::test_create_index",
+            "value": 95991.6129857898,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000001487632575673194",
+            "extra": "mean: 10.417576795464786 usec\nrounds: 16493"
+          },
+          {
+            "name": "tests/test_schema_operations.py::test_create_index_multi_column",
+            "value": 71665.96691738805,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000016998851900279121",
+            "extra": "mean: 13.953624614494299 usec\nrounds: 18291"
+          },
+          {
+            "name": "tests/test_schema_operations.py::test_update_schema_add_property",
+            "value": 100834.58089072653,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000018861259167786016",
+            "extra": "mean: 9.917232671236968 usec\nrounds: 979"
+          },
+          {
+            "name": "tests/test_schema_operations.py::test_update_schema_drop_property",
+            "value": 118530.23628069971,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000012368946002970503",
+            "extra": "mean: 8.436665878500657 usec\nrounds: 30926"
+          },
+          {
+            "name": "tests/test_schema_operations.py::test_update_schema_rename_property",
+            "value": 103981.39385335498,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000012400824416519335",
+            "extra": "mean: 9.61710516604827 usec\nrounds: 18407"
+          },
+          {
+            "name": "tests/test_schema_operations.py::test_update_schema_rename_table",
+            "value": 120907.13654416187,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000001382795680224437",
+            "extra": "mean: 8.270810380450499 usec\nrounds: 25353"
+          },
+          {
+            "name": "tests/test_schema_operations.py::test_delete_schema",
+            "value": 196622.72243983104,
+            "unit": "iter/sec",
+            "range": "stddev: 8.927839987391605e-7",
+            "extra": "mean: 5.08588217878029 usec\nrounds: 27754"
+          },
+          {
+            "name": "tests/test_schema_operations.py::test_add_pk_constraint",
+            "value": 75813.5172247159,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000021988081172876707",
+            "extra": "mean: 13.190259951084167 usec\nrounds: 11371"
+          },
+          {
+            "name": "tests/test_schema_operations.py::test_delete_constraint",
+            "value": 121663.26806630929,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000012076273260187865",
+            "extra": "mean: 8.219407680672996 usec\nrounds: 24019"
+          },
+          {
+            "name": "tests/test_schema_operations.py::test_fetch_schemas",
+            "value": 77392.38542659902,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0000018441659378280646",
+            "extra": "mean: 12.921167818873169 usec\nrounds: 10601"
+          },
+          {
+            "name": "tests/test_schema_operations.py::test_fetch_schemas_conditions",
+            "value": 47394.74304936008,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000002947849568221397",
+            "extra": "mean: 21.099386464834982 usec\nrounds: 8042"
+          },
+          {
+            "name": "tests/test_transaction_operations.py::test_begin_command",
+            "value": 353266.96491477574,
+            "unit": "iter/sec",
+            "range": "stddev: 6.545000874843322e-7",
+            "extra": "mean: 2.8307203880250906 usec\nrounds: 37533"
+          },
+          {
+            "name": "tests/test_transaction_operations.py::test_begin_nested_transaction_command",
+            "value": 270999.7286216392,
+            "unit": "iter/sec",
+            "range": "stddev: 7.371758032602352e-7",
+            "extra": "mean: 3.6900405955615065 usec\nrounds: 41426"
+          },
+          {
+            "name": "tests/test_transaction_operations.py::test_rollback_transaction_command",
+            "value": 288633.98981454584,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000006122473806006898",
+            "extra": "mean: 3.4645954228832285 usec\nrounds: 31404"
+          },
+          {
+            "name": "tests/test_transaction_operations.py::test_rollback_nested_transaction_command",
+            "value": 209597.75322892473,
+            "unit": "iter/sec",
+            "range": "stddev: 8.571019857106475e-7",
+            "extra": "mean: 4.771043508790814 usec\nrounds: 36752"
+          },
+          {
+            "name": "tests/test_transaction_operations.py::test_commit_transaction",
+            "value": 362990.6179040764,
+            "unit": "iter/sec",
+            "range": "stddev: 6.08128299181831e-7",
+            "extra": "mean: 2.754892139565599 usec\nrounds: 54252"
           }
         ]
       }
