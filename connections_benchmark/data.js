@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796054243618,
+  "lastUpdate": 1797513035995,
   "repoUrl": "https://github.com/amsdal/amsdal-glue",
   "entries": {
     "Connections Benchmark": [
@@ -16527,6 +16527,205 @@ window.BENCHMARK_DATA = {
             "unit": "iter/sec",
             "range": "stddev: 0.0011517275130709735",
             "extra": "mean: 33.050299104079265 usec\nrounds: 7788"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "emil.temirov@litslink.com",
+            "name": "Emil Temirov",
+            "username": "emilt27"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "68b054704adc539f7f6be3f60227dd4246eae5c9",
+          "message": "Merge pull request #143 from amsdal/feature/ams-385-negated-conditions-combine\n\nAMS-385: A negated Conditions group keeps its negation when combined with & or |",
+          "timestamp": "2026-12-17T15:09:38+02:00",
+          "tree_id": "8e6ec94f5c8cc09bd9e861717b10421ae1cf24eb",
+          "url": "https://github.com/amsdal/amsdal-glue/commit/68b054704adc539f7f6be3f60227dd4246eae5c9"
+        },
+        "date": 1797513034656,
+        "tool": "pytest",
+        "benches": [
+          {
+            "name": "tests/sql/postgres/unit/test_data_mutations.py::test_insert_benchmark",
+            "value": 57038.3313117126,
+            "unit": "iter/sec",
+            "range": "stddev: 0.00001060201658161606",
+            "extra": "mean: 17.532069697744713 usec\nrounds: 3413"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_data_mutations.py::test_insert_benchmark_100",
+            "value": 8143.133671746615,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0011961508291941229",
+            "extra": "mean: 122.80284719746112 usec\nrounds: 3453"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_data_mutations.py::test_insert_benchmark_1000",
+            "value": 1024.251603046714,
+            "unit": "iter/sec",
+            "range": "stddev: 0.00020789841730770722",
+            "extra": "mean: 976.3226115784677 usec\nrounds: 588"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_data_mutations.py::test_insert_benchmark_10000",
+            "value": 104.79028497683285,
+            "unit": "iter/sec",
+            "range": "stddev: 0.001875088126568412",
+            "extra": "mean: 9.542869362566208 msec\nrounds: 90"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_data_mutations.py::test_insert_multiple_benchmark",
+            "value": 11973.459839704976,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0015464365983010719",
+            "extra": "mean: 83.51804853296603 usec\nrounds: 5145"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_data_mutations.py::test_update_benchmark",
+            "value": 20513.92583163483,
+            "unit": "iter/sec",
+            "range": "stddev: 0.001356398549987931",
+            "extra": "mean: 48.74737328229417 usec\nrounds: 6588"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_data_mutations.py::test_delete_benchmark",
+            "value": 55276.25856236275,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000011350366626909002",
+            "extra": "mean: 18.090949460188202 usec\nrounds: 4630"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_data_query.py::test_simple_query_benchmark",
+            "value": 26776.819433589048,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0013572759408724904",
+            "extra": "mean: 37.34573489880551 usec\nrounds: 6487"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_data_query.py::test_join_query_benchmark",
+            "value": 21180.3736327602,
+            "unit": "iter/sec",
+            "range": "stddev: 0.001008418576559034",
+            "extra": "mean: 47.213520277719546 usec\nrounds: 5701"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_data_query.py::test_query_distinct_benchmark",
+            "value": 32164.93955273752,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0009129783619606305",
+            "extra": "mean: 31.089752193079782 usec\nrounds: 12303"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_data_query.py::test_filter_conditions_benchmark",
+            "value": 25155.215881726635,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0010748779899490198",
+            "extra": "mean: 39.75318696137386 usec\nrounds: 7697"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_data_query.py::test_filter_conditions_join_benchmark",
+            "value": 21105.445869834257,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0009152633726963007",
+            "extra": "mean: 47.381135947916036 usec\nrounds: 7770"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_data_query.py::test_annotation_benchmark",
+            "value": 21025.06271826635,
+            "unit": "iter/sec",
+            "range": "stddev: 0.001067104580877774",
+            "extra": "mean: 47.562283803853326 usec\nrounds: 5866"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_data_query.py::test_aggregation_benchmark",
+            "value": 22809.932222432602,
+            "unit": "iter/sec",
+            "range": "stddev: 0.001279013480698006",
+            "extra": "mean: 43.84055113572597 usec\nrounds: 8026"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_data_query.py::test_aggregation_join_benchmark",
+            "value": 28614.566374190374,
+            "unit": "iter/sec",
+            "range": "stddev: 0.000010191377701805231",
+            "extra": "mean: 34.94723585613987 usec\nrounds: 6840"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_schema_mutation.py::test_create_schema_benchmark",
+            "value": 13102.067243205844,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0017086716405548751",
+            "extra": "mean: 76.32383359340153 usec\nrounds: 2947"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_schema_mutation.py::test_rename_schema_benchmark",
+            "value": 43780.19678771687,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0009173496496034711",
+            "extra": "mean: 22.841377457685695 usec\nrounds: 7916"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_schema_mutation.py::test_delete_schema_benchmark",
+            "value": 31199.43070628098,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0012464699093509423",
+            "extra": "mean: 32.05186688866996 usec\nrounds: 8309"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_schema_mutation.py::test_add_property_benchmark",
+            "value": 38517.7718212678,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0010972611785297235",
+            "extra": "mean: 25.96204174634641 usec\nrounds: 7901"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_schema_mutation.py::test_delete_property_benchmark",
+            "value": 38811.72005765935,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0010243119427320174",
+            "extra": "mean: 25.765413089509636 usec\nrounds: 8744"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_schema_mutation.py::test_update_property_benchmark",
+            "value": 11728.191496386067,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0019971100362868423",
+            "extra": "mean: 85.26463780098923 usec\nrounds: 2696"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_schema_mutation.py::test_add_constraint_benchmark",
+            "value": 39145.11225576154,
+            "unit": "iter/sec",
+            "range": "stddev: 0.001052301474311436",
+            "extra": "mean: 25.545973491309017 usec\nrounds: 7424"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_schema_mutation.py::test_drop_constraint_benchmark",
+            "value": 39307.70686349656,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0010939234414574295",
+            "extra": "mean: 25.44030369089423 usec\nrounds: 7281"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_schema_mutation.py::test_add_index_benchmark",
+            "value": 34789.08909370377,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0010480322796040853",
+            "extra": "mean: 28.744644543768263 usec\nrounds: 6751"
+          },
+          {
+            "name": "tests/sql/postgres/unit/test_schema_mutation.py::test_delete_index_benchmark",
+            "value": 40967.302869055784,
+            "unit": "iter/sec",
+            "range": "stddev: 0.001041508936108169",
+            "extra": "mean: 24.40971042678378 usec\nrounds: 7912"
           }
         ]
       }
