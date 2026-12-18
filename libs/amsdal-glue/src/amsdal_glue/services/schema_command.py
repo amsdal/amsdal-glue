@@ -75,7 +75,8 @@ class DefaultSchemaCommandService(SchemaCommandService):
         return SchemaResult(success=True, schemas=_schemas)
 
 
-class PipelineSchemaCommandService(PipelineServiceMixin, DefaultSchemaCommandService): ...
+class PipelineSchemaCommandService(PipelineServiceMixin, DefaultSchemaCommandService):
+    service_type = SchemaCommandService
 
 
 class DefaultAsyncSchemaCommandService(AsyncSchemaCommandService):
@@ -141,4 +142,5 @@ class DefaultAsyncSchemaCommandService(AsyncSchemaCommandService):
         return SchemaResult(success=True, schemas=_schemas)
 
 
-class PipelineAsyncSchemaCommandService(AsyncPipelineServiceMixin, DefaultAsyncSchemaCommandService): ...
+class PipelineAsyncSchemaCommandService(AsyncPipelineServiceMixin, DefaultAsyncSchemaCommandService):
+    service_type = AsyncSchemaCommandService

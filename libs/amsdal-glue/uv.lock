@@ -31,6 +31,7 @@ name = "amsdal-glue"
 source = { editable = "." }
 dependencies = [
     { name = "amsdal-glue-connections" },
+    { name = "amsdal-glue-core" },
     { name = "polars" },
 ]
 
@@ -74,6 +75,7 @@ requires-dist = [
     { name = "amsdal-glue-connections", extras = ["elasticsearch"], marker = "extra == 'elasticsearch'", directory = "../connections" },
     { name = "amsdal-glue-connections", extras = ["postgres-binary"], marker = "extra == 'postgres-binary'", directory = "../connections" },
     { name = "amsdal-glue-connections", extras = ["postgres-c"], marker = "extra == 'postgres-c'", directory = "../connections" },
+    { name = "amsdal-glue-core", directory = "../core" },
     { name = "polars", specifier = ">=1.20" },
 ]
 provides-extras = ["async-sqlite", "csv", "elasticsearch", "postgres-binary", "postgres-c"]

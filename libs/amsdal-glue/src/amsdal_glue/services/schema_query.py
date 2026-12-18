@@ -81,7 +81,8 @@ class DefaultSchemaQueryService(SchemaQueryService):
         return SchemaResult(success=True, schemas=_schemas)
 
 
-class PipelineSchemaQueryService(PipelineServiceMixin, DefaultSchemaQueryService): ...
+class PipelineSchemaQueryService(PipelineServiceMixin, DefaultSchemaQueryService):
+    service_type = SchemaQueryService
 
 
 class DefaultAsyncSchemaQueryService(AsyncSchemaQueryService):
@@ -153,4 +154,5 @@ class DefaultAsyncSchemaQueryService(AsyncSchemaQueryService):
         return SchemaResult(success=True, schemas=_schemas)
 
 
-class PipelineAsyncSchemaQueryService(AsyncPipelineServiceMixin, DefaultAsyncSchemaQueryService): ...
+class PipelineAsyncSchemaQueryService(AsyncPipelineServiceMixin, DefaultAsyncSchemaQueryService):
+    service_type = AsyncSchemaQueryService
