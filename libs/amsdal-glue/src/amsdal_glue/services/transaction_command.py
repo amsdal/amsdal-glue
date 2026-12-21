@@ -69,7 +69,8 @@ class DefaultTransactionCommandService(TransactionCommandService):
         return TransactionResult(success=True, result=plan.result)
 
 
-class PipelineTransactionCommandService(PipelineServiceMixin, DefaultTransactionCommandService): ...
+class PipelineTransactionCommandService(PipelineServiceMixin, DefaultTransactionCommandService):
+    service_type = TransactionCommandService
 
 
 class DefaultAsyncTransactionCommandService(AsyncTransactionCommandService):
@@ -129,4 +130,5 @@ class DefaultAsyncTransactionCommandService(AsyncTransactionCommandService):
         return TransactionResult(success=True, result=plan.result)
 
 
-class PipelineAsyncTransactionCommandService(AsyncPipelineServiceMixin, DefaultAsyncTransactionCommandService): ...
+class PipelineAsyncTransactionCommandService(AsyncPipelineServiceMixin, DefaultAsyncTransactionCommandService):
+    service_type = AsyncTransactionCommandService
