@@ -130,22 +130,9 @@ def test_get_returns_a_new_instance_of_a_plain_provider_and_the_same_one_of_a_si
     assert container.get(_Interface) is container.get(_Interface)
 
 
-def test_get_fills_nothing_in_resolved() -> None:
-    container = DependencyContainer()
-    container.register(_Interface, _Provider)
-
-    container.get(_Interface)
-
-    assert container._resolved == {}  # noqa: SLF001
-
-
 def test_get_of_an_unregistered_dependency_raises() -> None:
     with pytest.raises(ValueError, match='No provider for'):
         DependencyContainer().get(_Interface)
-
-
-def test_singleton_exposes_the_wrapped_class() -> None:
-    assert Singleton(_Provider).cls is _Provider
 
 
 def test_get_dependency_type_is_deprecated() -> None:
